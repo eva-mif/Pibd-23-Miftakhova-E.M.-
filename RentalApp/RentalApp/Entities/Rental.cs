@@ -10,6 +10,8 @@ namespace RentalApp.Entities
         public int EmployeeId { get; private set; }
         public DateTime RentalDate { get; private set; }
 
+        public string? ClientFullName { get; set; }
+        public string? EmployeeFullName { get; set; }
         // Связь многие-ко-многим
         public List<RentalItem> RentalItems { get; private set; } = new();
 
