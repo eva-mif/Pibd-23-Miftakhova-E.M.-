@@ -41,7 +41,11 @@ namespace RentalApp
             container.RegisterType<IMediaProductRepository, MediaProductRepository>(new TransientLifetimeManager());
             container.RegisterType<IRentalRepository, RentalRepository>(new TransientLifetimeManager());
             container.RegisterType<IRentalItemRepository, RentalItemRepository>(new TransientLifetimeManager());
-
+            container.RegisterType<DocReport>(new TransientLifetimeManager());
+            container.RegisterType<TableReport>(new TransientLifetimeManager());
+            container.RegisterType<FormMediaProductReport>(new TransientLifetimeManager());
+            container.RegisterType<ChartReport>(new TransientLifetimeManager());
+            container.RegisterType<FormMediaProductChartReport>(new TransientLifetimeManager());
             return container;
         }
 
