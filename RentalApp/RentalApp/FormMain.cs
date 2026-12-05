@@ -39,5 +39,21 @@ namespace RentalApp
         {
             _container.Resolve<FormRentals>().ShowDialog();
         }
+
+        private void ДокументСоСправочникамиToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _container.Resolve<FormDirectoryReport>().ShowDialog();
+
+        }
+
+        private void движениеДискаToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _container.Resolve<FormMediaProductReport>().ShowDialog();
+        }
+
+        private void распределениеДисковToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _container.Resolve<FormMediaProductChartReport>().ShowDialog();
+        }
     }
 }
