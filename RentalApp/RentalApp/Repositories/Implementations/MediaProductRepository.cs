@@ -1,61 +1,72 @@
-﻿using Dapper;
-using Microsoft.Data.Sqlite;
-using Microsoft.Extensions.Logging;
+﻿using Microsoft.Extensions.Logging;
 using RentalApp.Entities;
 
 namespace RentalApp.Repositories.Implementations
 {
     public class MediaProductRepository : IMediaProductRepository
     {
-        private readonly IConnectionString _connectionString;
+        private readonly DataContext _context;
         private readonly ILogger<MediaProductRepository> _logger;
 
-        public MediaProductRepository(IConnectionString connectionString, ILogger<MediaProductRepository> logger)
+        public MediaProductRepository(DataContext context, ILogger<MediaProductRepository> logger)
         {
-            _connectionString = connectionString;
+            _context = context;
             _logger = logger;
         }
 
         public void CreateMediaProduct(MediaProduct product)
         {
-            using var connection = new SqliteConnection(_connectionString.ConnectionString);
-            var query = @"INSERT INTO MediaProducts (Title, GenreId, Format, Price) 
-                          VALUES (@Title, @GenreId, @Format, @Price)";
-            connection.Execute(query, product);
+            _context.MediaProducts.Add(product);
+            _context.SaveChanges();
         }
 
         public void UpdateMediaProduct(MediaProduct product)
         {
-            using var connection = new SqliteConnection(_connectionString.ConnectionString);
-            var query = @"UPDATE MediaProducts 
-                          SET Title=@Title, GenreId=@GenreId, Format=@Format, Price=@Price 
-                          WHERE Id=@Id";
-            connection.Execute(query, product);
+            _context.MediaProducts.Update(product);
+            _context.SaveChanges();
         }
 
         public void DeleteMediaProduct(int id)
         {
-            using var connection = new SqliteConnection(_connectionString.ConnectionString);
-            connection.Execute("DELETE FROM MediaProducts WHERE Id=@id", new { id });
+            var product = _context.MediaProducts.Find(id);
+            if (product != null)
+            {
+                _context.MediaProducts.Remove(product);
+                _context.SaveChanges();
+            }
         }
 
         public MediaProduct? ReadMediaProductById(int id)
         {
-            using var connection = new SqliteConnection(_connectionString.ConnectionString);
-            var query = @"SELECT p.*, g.Name as GenreName 
-                          FROM MediaProducts p
-                          LEFT JOIN Genres g ON p.GenreId = g.Id
-                          WHERE p.Id=@id";
-            return connection.QueryFirstOrDefault<MediaProduct>(query, new { id });
+            return (from p in _context.MediaProducts
+                    join g in _context.Genres on p.GenreId equals g.Id into gj
+                    from g in gj.DefaultIfEmpty()
+                    where p.Id == id
+                    select new MediaProduct
+                    {
+                        Id = p.Id,
+                        Title = p.Title,
+                        GenreId = p.GenreId,
+                        Format = p.Format,
+                        Price = p.Price,
+                        GenreName = g != null ? g.Name : ""
+                    }).FirstOrDefault();
         }
 
         public IEnumerable<MediaProduct> ReadMediaProducts()
         {
-            using var connection = new SqliteConnection(_connectionString.ConnectionString);
-            var query = @"SELECT p.*, g.Name as GenreName 
-                          FROM MediaProducts p
-                          LEFT JOIN Genres g ON p.GenreId = g.Id";
-            return connection.Query<MediaProduct>(query);
+            return (from p in _context.MediaProducts
+                    join g in _context.Genres on p.GenreId equals g.Id into gj
+                    from g in gj.DefaultIfEmpty()
+                    select new MediaProduct
+                    {
+                        Id = p.Id,
+                        Title = p.Title,
+                        GenreId = p.GenreId,
+                        Format = p.Format,
+                        Price = p.Price,
+                        GenreName = g != null ? g.Name : ""
+                    }).ToList();
         }
     }
 }

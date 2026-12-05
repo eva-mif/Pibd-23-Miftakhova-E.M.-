@@ -1,33 +1,25 @@
-﻿using Dapper;
-using Microsoft.Data.Sqlite;
-using RentalApp.Entities;
+﻿using RentalApp.Entities;
 
 namespace RentalApp.Repositories.Implementations
 {
     public class RentalItemRepository : IRentalItemRepository
     {
-        private readonly IConnectionString _connectionString;
+        private readonly DataContext _context;
 
-        public RentalItemRepository(IConnectionString connectionString)
+        public RentalItemRepository(DataContext context)
         {
-            _connectionString = connectionString;
+            _context = context;
         }
 
         public void CreateRentalItem(RentalItem item)
         {
-            using var connection = new SqliteConnection(_connectionString.ConnectionString);
-            var query = @"INSERT INTO RentalItems (RentalId, MediaProductId, Quantity) 
-                          VALUES (@RentalId, @MediaProductId, @Quantity)";
-            connection.Execute(query, item);
+            _context.RentalItems.Add(item);
+            _context.SaveChanges();
         }
 
         public IEnumerable<RentalItem> ReadRentalItems()
         {
-            using var connection = new SqliteConnection(_connectionString.ConnectionString);
-            var query = @"SELECT ri.*, mp.Title as MediaProductTitle 
-                          FROM RentalItems ri
-                          LEFT JOIN MediaProducts mp ON ri.MediaProductId = mp.Id";
-            return connection.Query<RentalItem>(query);
+            return _context.RentalItems.ToList();
         }
     }
 }

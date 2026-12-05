@@ -2,8 +2,8 @@
 {
     public class Genre
     {
-        public int Id { get; private set; }
-        public string Name { get; private set; } = string.Empty;
+        public int Id { get;  set; }
+        public string Name { get;  set; } = string.Empty;
 
         public static Genre CreateEntity(int id, string name)
         {

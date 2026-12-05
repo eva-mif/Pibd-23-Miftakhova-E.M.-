@@ -2,10 +2,10 @@
 {
     public class RentalItem
     {
-        public int Id { get; private set; }
-        public int RentalId { get; private set; }
-        public int MediaProductId { get; private set; }
-        public int Quantity { get; private set; }
+        public int Id { get;  set; }
+        public int RentalId { get;  set; }
+        public int MediaProductId { get;  set; }
+        public int Quantity { get;  set; }
 
         // Для вывода названия диска в таблице
         public string MediaProductTitle { get; set; } = string.Empty;

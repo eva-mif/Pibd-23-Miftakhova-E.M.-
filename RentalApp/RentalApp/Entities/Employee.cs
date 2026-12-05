@@ -4,10 +4,10 @@ namespace RentalApp.Entities
 {
     public class Employee
     {
-        public int Id { get; private set; }
-        public string FirstName { get; private set; } = string.Empty;
-        public string LastName { get; private set; } = string.Empty;
-        public EmployeePost Post { get; private set; }
+        public int Id { get;  set; }
+        public string FirstName { get;  set; } = string.Empty;
+        public string LastName { get;  set; } = string.Empty;
+        public EmployeePost Post { get;  set; }
 
         // Для удобного вывода в ComboBox (пригодится позже)
         public string FullName => $"{LastName} {FirstName}";
