@@ -6,6 +6,9 @@ using Unity.Lifetime;
 using Unity.Microsoft.Logging;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Configuration;
+using System;
+using System.IO;
+using System.Windows.Forms;
 
 namespace RentalApp
 {
@@ -18,29 +21,29 @@ namespace RentalApp
 
             var container = CreateContainer();
 
-            // Инициализируем базу данных (создаем таблицы, если их нет)
-            var connectionString = container.Resolve<IConnectionString>().ConnectionString;
-            DbInitializer.Initialize(connectionString);
+            // ВАЖНО: Мы удалили DbInitializer. 
+            // Теперь EF Core сам создаст базу данных, когда мы применим миграцию.
 
-            // ЗАПУСК ГЛАВНОЙ ФОРМЫ. 
-            // ВНИМАНИЕ: Если твоя главная форма называется не FormMain, а, например, FormZoo или Form1, 
-            // напиши её название здесь!
             Application.Run(container.Resolve<FormMain>());
         }
-
+        //форма запрашивается через контейнер
         private static UnityContainer CreateContainer()
         {
             var container = new UnityContainer();
             container.AddExtension(new LoggingExtension(CreateLoggerFactory()));
 
-            container.RegisterType<IConnectionString, SqliteConnectionString>(new SingletonLifetimeManager());
-            // Регистрируем все твои репозитории
+            // Регистрируем наш DataContext для Entity Framework Core
+            container.RegisterType<DataContext>(new TransientLifetimeManager());
+
+            // Регистрируем репозитории
             container.RegisterType<IClientRepository, ClientRepository>(new TransientLifetimeManager());
             container.RegisterType<IEmployeeRepository, EmployeeRepository>(new TransientLifetimeManager());
             container.RegisterType<IGenreRepository, GenreRepository>(new TransientLifetimeManager());
             container.RegisterType<IMediaProductRepository, MediaProductRepository>(new TransientLifetimeManager());
             container.RegisterType<IRentalRepository, RentalRepository>(new TransientLifetimeManager());
             container.RegisterType<IRentalItemRepository, RentalItemRepository>(new TransientLifetimeManager());
+
+            // Регистрируем отчеты и формы отчетов (для 3-й лабы)
 
             return container;
         }
