@@ -2,10 +2,10 @@
 {
     public class Client
     {
-        public int Id { get; private set; }
-        public string FirstName { get; private set; } = string.Empty;
-        public string LastName { get; private set; } = string.Empty;
-        public string Phone { get; private set; } = string.Empty;
+        public int Id { get; set; }
+        public string FirstName { get;  set; } = string.Empty;
+        public string LastName { get;  set; } = string.Empty;
+        public string Phone { get;  set; } = string.Empty;
 
         public string FullName => $"{LastName} {FirstName}";
 
