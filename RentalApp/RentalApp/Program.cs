@@ -44,6 +44,12 @@ namespace RentalApp
             container.RegisterType<IRentalItemRepository, RentalItemRepository>(new TransientLifetimeManager());
 
             // Регистрируем отчеты и формы отчетов (для 3-й лабы)
+            container.RegisterType<DocReport>(new TransientLifetimeManager());
+            container.RegisterType<TableReport>(new TransientLifetimeManager());
+            container.RegisterType<ChartReport>(new TransientLifetimeManager());
+            container.RegisterType<FormDirectoryReport>(new TransientLifetimeManager());
+            container.RegisterType<FormMediaProductReport>(new TransientLifetimeManager());
+            container.RegisterType<FormMediaProductChartReport>(new TransientLifetimeManager());
 
             return container;
         }
